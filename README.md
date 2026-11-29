@@ -34,3 +34,13 @@ Versión final del sitio estático, preparada para publicarse en **GitHub Pages*
 - Genially, Padlet, YouTube, Canva y las lecturas externas requieren conexión a internet.
 - El iframe de Genially puede depender de las políticas de inserción del proveedor o de la red; se conserva el botón de apertura externa como alternativa.
 \n\n## Ajustes de la última versión del diseño instruccional\n- Unidad 1: se añadió la actividad «¿Igualdad o desigualdad?» con cinco situaciones, publicación en Padlet, coevaluación y su rúbrica específica.\n- Unidad 2: se organizó la construcción del acuerdo como Actividad 1 y la campaña digital como Actividad 2.\n- Se actualizó la indicación de que el docente evalúa todas las campañas y cada grupo evalúa la campaña de otro equipo.\n- Se mantuvieron el diseño visual, los logotipos, Genially, los recursos, el cuestionario, las ponderaciones, la calculadora, la navegación y la licencia del paquete anterior.\n
+
+## Corrección técnica de funcionamiento
+Se corrigió `app.js`, que tenía secuencias de salto de línea literales y una cadena JavaScript partida, lo que impedía analizar y ejecutar el archivo completo. Ahora:
+- Las lecturas de ambas unidades se cargan desde `data.json`.
+- Se muestran las cinco rúbricas (foros 1 y 2, actividad de Unidad 1, acuerdo y campaña).
+- Se muestran las tablas de conversión de puntajes y la escala del cuestionario.
+- Los botones de consulta y ocultamiento de rúbricas responden correctamente.
+- La calculadora actualiza la nota ponderada al modificar cualquiera de los cinco campos.
+- El cuestionario se habilita después de cargar el banco de preguntas.
+- Si `data.json` no carga, la página muestra un aviso en lugar de dejar los apartados vacíos.

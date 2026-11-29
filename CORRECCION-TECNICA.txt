@@ -1,0 +1,16 @@
+CORRECCIÓN TÉCNICA
+
+Se identificó un error de sintaxis en app.js (secuencias literales \\n y cadena de texto interrumpida).
+Ese error detenía la ejecución de todo el archivo, por lo que no se renderizaban lecturas, rúbricas ni tablas y no se registraban los eventos de la calculadora.
+
+Se reemplazó app.js por una versión corregida y defensiva, manteniendo:
+- el diseño visual y la estructura HTML existentes;
+- los colores y los dos logotipos;
+- los contenidos, recursos y enlaces del curso;
+- las cinco rúbricas presentes en data.json;
+- las escalas de calificación;
+- los porcentajes 20 %, 45 % y 35 %;
+- el cuestionario de 10 preguntas aleatorias desde un banco de 20, con 60 minutos y dos intentos locales;
+- la licencia CC BY-NC-ND 4.0.
+
+No se necesita cambiar el repositorio ni configurar un servidor. Reemplaza los archivos del ZIP en la raíz del repositorio GitHub Pages.

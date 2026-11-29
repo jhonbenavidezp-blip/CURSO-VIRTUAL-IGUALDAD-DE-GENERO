@@ -1,37 +1,319 @@
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-let DATA;
-fetch('data.json').then(r=>r.json()).then(d=>{DATA=d;renderContent()}).catch(()=>console.error('No se pudo cargar data.json'));
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function renderReadings(id,items){$(id).innerHTML=items.map(x=>`<div class="reading"><b>${esc(x[0])}</b><p>${esc(x[1])}</p><a href="${x[2]}" target="_blank" rel="noopener">Consultar lectura ↗</a></div>`).join('')}
-function rubricTable(rows,headers){return `<table><thead><tr>${headers.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`}
-function renderContent(){
- renderReadings('#reading1',DATA.readings1);renderReadings('#reading2',DATA.readings2);
- $('#rubric1').innerHTML=rubricTable(DATA.rubric1,['Criterio','Nota']);
- $('#rubric4').innerHTML=rubricTable(DATA.rubric4,['Criterio','Nota']);
- $('#rubric2').innerHTML=rubricTable(DATA.rubric2,['Criterio','4 · Excelente','3 · Bueno','2 · En proceso','1 · Por mejorar']);
- $('#rubric3').innerHTML=rubricTable(DATA.rubric3,['Criterio','4 · Excelente','3 · Bueno','2 · En proceso','1 · Por mejorar']);\n $('#rubric5').innerHTML=rubricTable(DATA.rubric5,['Criterio','4 · Excelente','3 · Bueno','2 · En proceso','1 · Por mejorar']);
- $('#grade16').innerHTML=rubricTable(DATA.grade16,['Puntaje obtenido (sobre 16)','Nota']);
- $('#grade16a').innerHTML='<h4>Tabla de calificación de 1.0 a 5.0</h4>'+rubricTable(DATA.grade16,['Puntaje obtenido (sobre 16)','Nota']);
- $('#grade16b').innerHTML='<h4>Tabla de calificación de 1.0 a 5.0</h4>'+rubricTable(DATA.grade16,['Puntaje obtenido (sobre 16)','Nota']);\n $('#grade16c').innerHTML='<h4>Tabla de calificación de 1.0 a 5.0</h4>'+rubricTable(DATA.grade16,['Puntaje obtenido (sobre 16)','Nota']);
- $('#gradeQuiz').innerHTML=rubricTable(DATA.gradequiz,['Respuestas correctas','Nota']);
- const vids=[['¿Qué es una campaña publicitaria?','https://youtu.be/1eJjSzqVAVk?si=oCudsScifKsgwo72'],['La campaña publicitaria en medios digitales','https://youtu.be/oh9nIxWcgfg?si=DmENnka0jSvB7Fqp'],['Tipos de campaña publicitaria','https://youtu.be/lWUFSgl8DUU?si=Uv1SjhUbrdlADWBq'],['Estructura de la campaña publicitaria','https://youtu.be/wAFbFTIW-8c?si=wWDE1Q38yPemavp1'],['Objetivos y evaluación de campañas publicitarias','https://youtu.be/UjZVysrrPI4?si=q3-cm8lzL06mU9U_']];
- $('#campaignVideos').innerHTML=vids.map((v,i)=>`<a class="resource" href="${v[1]}" target="_blank" rel="noopener"><span>VIDEO ${i+1}</span><b>${v[0]}</b><small>Ver en YouTube ↗</small></a>`).join('');
-}
-$$('.rubric-toggle').forEach(b=>b.addEventListener('click',()=>{const el=$('#'+b.dataset.target);el.classList.toggle('open');b.textContent=el.classList.contains('open')?'Ocultar rúbrica ↑':'Consultar rúbrica ↓'}));
-$('#menuBtn').addEventListener('click',()=>$('#nav').classList.toggle('show'));
-$$('#nav a').forEach(a=>a.addEventListener('click',()=>$('#nav').classList.remove('show')));
-function calc(){let v=['f1','f2','a1','a2','ev'].map(id=>{let n=Number($('#'+id).value);return Number.isFinite(n)?Math.min(5,Math.max(0,n)):0});let forum=(v[0]+v[1])/2*.2,activity=(v[2]+v[3])/2*.45,exam=v[4]*.35;$('#finalGrade').textContent=(forum+activity+exam).toFixed(2);$('#gradeBreakdown').textContent=`Foros: ${forum.toFixed(2)} · Actividades: ${activity.toFixed(2)} · Evaluación: ${exam.toFixed(2)}`}
-['f1','f2','a1','a2','ev'].forEach(id=>$('#'+id).addEventListener('input',calc));calc();
-$('#resetCalc').addEventListener('click',()=>{['f1','f2','a1','a2','ev'].forEach(id=>$('#'+id).value=4);calc()});
-// Evaluación interactiva: 10 preguntas aleatorias, 60 minutos y máximo dos intentos guardados en este navegador.
-const STORE='igualdadGeneroQuizAttemptsV1';let attempts=Number(localStorage.getItem(STORE)||0),selected=[],answers={},current=0,seconds=3600,clock=null;
-function updateAttempt(){let left=Math.max(0,2-attempts);$('#attemptInfo').textContent=`${left} intento${left===1?'':'s'} disponible${left===1?'':'s'} · 60 minutos`;$('#startQuiz').disabled=left===0}
-function shuffle(a){let x=[...a];for(let i=x.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
-function startQuiz(){if(attempts>=2)return;attempts++;localStorage.setItem(STORE,String(attempts));updateAttempt();selected=shuffle(DATA.quiz).slice(0,10);answers={};current=0;seconds=3600;$('#quizResult').innerHTML='';$('#quizCount').textContent='Pregunta 1 de 10';renderQuestion();clearInterval(clock);clock=setInterval(()=>{seconds--;let m=String(Math.floor(seconds/60)).padStart(2,'0'),s=String(seconds%60).padStart(2,'0');$('#timer').textContent=`${m}:${s}`;$('#timer').classList.toggle('warning',seconds<300);if(seconds<=0)finishQuiz()},1000)}
-function renderQuestion(){let q=selected[current];$('#quizCount').textContent=`Pregunta ${current+1} de 10`;$('#progress').style.width=`${current*10}%`;$('#quizArea').innerHTML=`<div class="question">${esc(q.q)}</div><div>${q.opts.map((o,i)=>`<label class="option"><input type="radio" name="answer" value="${'ABCD'[i]}" ${answers[current]==='ABCD'[i]?'checked':''}><span><b>${'ABCD'[i]}.</b> ${esc(o)}</span></label>`).join('')}</div><div class="quiz-controls"><button class="btn ghost" id="prevQ" ${current===0?'disabled':''}>← Anterior</button><button class="btn primary" id="nextQ">${current===9?'Finalizar':'Siguiente →'}</button></div>`;
- $$('input[name="answer"]').forEach(x=>x.addEventListener('change',()=>answers[current]=x.value));
- $('#prevQ').addEventListener('click',()=>{if(current>0){current--;renderQuestion()}});
- $('#nextQ').addEventListener('click',()=>{if(current===9)finishQuiz();else{current++;renderQuestion()}});
-}
-function finishQuiz(){if(!selected.length)return;clearInterval(clock);let correct=selected.reduce((n,q,i)=>n+(answers[i]===q.ans?1:0),0),grade=correct*.5,passed=correct>=5;$('#progress').style.width='100%';$('#timer').textContent='Finalizada';$('#quizArea').innerHTML=`<div class="result-card"><h3>${passed?'¡Buen trabajo!':'Evaluación finalizada'}</h3><p>Respuestas correctas: <b>${correct} de 10</b> · Nota: <b>${grade.toFixed(1)} / 5.0</b></p><p>${passed?'Alcanzaste el mínimo de cinco respuestas correctas indicado en el diseño instruccional.':'No alcanzaste el mínimo de cinco respuestas correctas. Puedes revisar los contenidos y utilizar el segundo intento si aún está disponible.'}</p><button class="btn ghost" id="reviewAnswers">Revisar respuestas y explicaciones</button></div>`;$('#quizResult').innerHTML='';$('#reviewAnswers').addEventListener('click',()=>{let out=selected.map((q,i)=>`<div class="reading"><b>${i+1}. ${esc(q.q)}</b><p>Tu respuesta: ${answers[i]||'Sin responder'} · Correcta: ${q.ans}</p><p>${esc(q.exp)}</p></div>`).join('');$('#quizResult').innerHTML=`<div class="result-card"><h3>Retroalimentación</h3>${out}</div>`});$('#quizCount').textContent='Evaluación completada';$('#startQuiz').disabled=attempts>=2}
-$('#startQuiz').addEventListener('click',startQuiz);updateAttempt();
+(() => {
+  'use strict';
+
+  const $ = (selector) => document.querySelector(selector);
+  const $$ = (selector) => Array.from(document.querySelectorAll(selector));
+  let DATA = null;
+  let quizTimer = null;
+  let secondsLeft = 60 * 60;
+  let attempts = 0;
+  let selectedQuestions = [];
+  let answers = {};
+  let currentQuestion = 0;
+  const ATTEMPT_KEY = 'igualdadGeneroQuizAttemptsV1';
+  const GRADE_IDS = ['f1', 'f2', 'a1', 'a2', 'ev'];
+
+  function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, (char) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    })[char]);
+  }
+
+  function setHTML(selector, html) {
+    const element = $(selector);
+    if (element) element.innerHTML = html;
+  }
+
+  function makeTable(rows, headers) {
+    const safeRows = Array.isArray(rows) ? rows : [];
+    return `<table><thead><tr>${headers.map(h => `<th>${escapeHTML(h)}</th>`).join('')}</tr></thead>
+      <tbody>${safeRows.map(row => `<tr>${row.map(cell => `<td>${escapeHTML(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  }
+
+  function renderReadings(selector, readings) {
+    const element = $(selector);
+    if (!element) return;
+    if (!Array.isArray(readings) || readings.length === 0) {
+      element.innerHTML = '<p>No hay lecturas disponibles en este momento.</p>';
+      return;
+    }
+    element.innerHTML = readings.map(item => {
+      const title = escapeHTML(item[0] || 'Lectura');
+      const description = escapeHTML(item[1] || '');
+      const url = String(item[2] || '');
+      const safeURL = /^https:\/\/[^\s"'<>]+$/i.test(url) ? url : '#';
+      return `<article class="reading"><b>${title}</b><p>${description}</p>
+        <a href="${escapeHTML(safeURL)}" target="_blank" rel="noopener noreferrer">Consultar lectura ↗</a></article>`;
+    }).join('');
+  }
+
+  function renderContent() {
+    renderReadings('#reading1', DATA.readings1);
+    renderReadings('#reading2', DATA.readings2);
+
+    setHTML('#rubric1', makeTable(DATA.rubric1, ['Criterio de evaluación', 'Puntaje']));
+    setHTML('#rubric4', makeTable(DATA.rubric4, ['Criterio de evaluación', 'Puntaje']));
+    setHTML('#rubric2', makeTable(DATA.rubric2, [
+      'Criterio', '4 · Excelente', '3 · Bueno', '2 · En proceso', '1 · Por mejorar'
+    ]));
+    setHTML('#rubric3', makeTable(DATA.rubric3, [
+      'Criterio', '4 · Excelente', '3 · Bueno', '2 · En proceso', '1 · Por mejorar'
+    ]));
+    setHTML('#rubric5', makeTable(DATA.rubric5, [
+      'Criterio', '4 · Excelente', '3 · Bueno', '2 · En proceso', '1 · Por mejorar'
+    ]));
+
+    const gradeTable = makeTable(DATA.grade16, ['Puntaje obtenido (sobre 16)', 'Nota']);
+    ['#grade16', '#grade16a', '#grade16b', '#grade16c'].forEach(selector => {
+      const el = $(selector);
+      if (el) el.innerHTML = selector === '#grade16' ? gradeTable :
+        `<h4>Tabla de conversión de puntaje (1,0 a 5,0)</h4>${gradeTable}`;
+    });
+    setHTML('#gradeQuiz', makeTable(DATA.gradequiz, ['Respuestas correctas (de 10)', 'Nota']));
+
+    const videos = [
+      ['¿Qué es una campaña publicitaria?', 'https://youtu.be/1eJjSzqVAVk?si=oCudsScifKsgwo72'],
+      ['La campaña publicitaria en medios digitales', 'https://youtu.be/oh9nIxWcgfg?si=DmENnka0jSvB7Fqp'],
+      ['Tipos de campaña publicitaria', 'https://youtu.be/lWUFSgl8DUU?si=Uv1SjhUbrdlADWBq'],
+      ['Estructura de la campaña publicitaria', 'https://youtu.be/wAFbFTIW-8c?si=wWDE1Q38yPemavp1'],
+      ['Objetivos y evaluación de campañas publicitarias', 'https://youtu.be/UjZVysrrPI4?si=q3-cm8lzL06mU9U_']
+    ];
+    setHTML('#campaignVideos', videos.map((video, index) =>
+      `<a class="resource" href="${video[1]}" target="_blank" rel="noopener noreferrer">
+        <span>VIDEO ${index + 1}</span><b>${escapeHTML(video[0])}</b><small>Ver en YouTube ↗</small></a>`
+    ).join(''));
+  }
+
+  function setupRubrics() {
+    $$('.rubric-toggle').forEach(button => {
+      button.addEventListener('click', () => {
+        const target = $('#' + button.dataset.target);
+        if (!target) return;
+        const isOpen = target.classList.toggle('open');
+        button.textContent = isOpen ? 'Ocultar rúbrica ↑' : button.dataset.label || 'Consultar rúbrica ↓';
+        button.setAttribute('aria-expanded', String(isOpen));
+      });
+      button.dataset.label = button.textContent;
+      button.setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  function setupNavigation() {
+    const menuButton = $('#menuBtn');
+    const nav = $('#nav');
+    if (menuButton && nav) {
+      menuButton.addEventListener('click', () => nav.classList.toggle('show'));
+      $$('#nav a').forEach(link => link.addEventListener('click', () => nav.classList.remove('show')));
+    }
+  }
+
+  function readGrade(id) {
+    const input = $('#' + id);
+    if (!input || input.value.trim() === '') return 0;
+    const value = Number(input.value);
+    if (!Number.isFinite(value)) return 0;
+    return Math.min(5, Math.max(0, value));
+  }
+
+  function calculateFinalGrade() {
+    const [forum1, forum2, activity1, activity2, exam] = GRADE_IDS.map(readGrade);
+    const forumContribution = ((forum1 + forum2) / 2) * 0.20;
+    const activityContribution = ((activity1 + activity2) / 2) * 0.45;
+    const examContribution = exam * 0.35;
+    const total = forumContribution + activityContribution + examContribution;
+
+    const finalOutput = $('#finalGrade');
+    const breakdown = $('#gradeBreakdown');
+    if (finalOutput) finalOutput.textContent = total.toFixed(2);
+    if (breakdown) {
+      breakdown.textContent = `Foros: ${forumContribution.toFixed(2)} · Actividades: ${activityContribution.toFixed(2)} · Evaluación: ${examContribution.toFixed(2)}`;
+    }
+  }
+
+  function setupCalculator() {
+    GRADE_IDS.forEach(id => {
+      const input = $('#' + id);
+      if (input) input.addEventListener('input', calculateFinalGrade);
+    });
+    const resetButton = $('#resetCalc');
+    if (resetButton) {
+      resetButton.addEventListener('click', () => {
+        GRADE_IDS.forEach(id => {
+          const input = $('#' + id);
+          if (input) input.value = '4';
+        });
+        calculateFinalGrade();
+      });
+    }
+    calculateFinalGrade();
+  }
+
+  function getAttempts() {
+    try {
+      const value = Number(window.localStorage.getItem(ATTEMPT_KEY) || 0);
+      return Number.isFinite(value) ? Math.max(0, Math.min(2, value)) : 0;
+    } catch (_) {
+      return 0;
+    }
+  }
+
+  function saveAttempts() {
+    try { window.localStorage.setItem(ATTEMPT_KEY, String(attempts)); } catch (_) { /* almacenamiento no disponible */ }
+  }
+
+  function updateAttemptInfo() {
+    const remaining = Math.max(0, 2 - attempts);
+    const info = $('#attemptInfo');
+    const start = $('#startQuiz');
+    if (info) info.textContent = `${remaining} intento${remaining === 1 ? '' : 's'} disponible${remaining === 1 ? '' : 's'} · 60 minutos`;
+    if (start) start.disabled = remaining === 0 || !DATA;
+  }
+
+  function shuffle(items) {
+    const copy = [...items];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function renderQuestion() {
+    const question = selectedQuestions[currentQuestion];
+    if (!question) return;
+    const count = $('#quizCount');
+    const progress = $('#progress');
+    const area = $('#quizArea');
+    if (count) count.textContent = `Pregunta ${currentQuestion + 1} de 10`;
+    if (progress) progress.style.width = `${currentQuestion * 10}%`;
+    if (!area) return;
+
+    area.innerHTML = `<div class="question">${escapeHTML(question.q)}</div>
+      <div>${question.opts.map((option, index) => {
+        const letter = 'ABCD'[index];
+        return `<label class="option"><input type="radio" name="answer" value="${letter}" ${answers[currentQuestion] === letter ? 'checked' : ''}>
+          <span><b>${letter}.</b> ${escapeHTML(option)}</span></label>`;
+      }).join('')}</div>
+      <div class="quiz-controls">
+        <button class="btn ghost" id="prevQ" ${currentQuestion === 0 ? 'disabled' : ''}>← Anterior</button>
+        <button class="btn primary" id="nextQ">${currentQuestion === 9 ? 'Finalizar' : 'Siguiente →'}</button>
+      </div>`;
+
+    $$('input[name="answer"]').forEach(input => {
+      input.addEventListener('change', () => { answers[currentQuestion] = input.value; });
+    });
+    const previous = $('#prevQ');
+    const next = $('#nextQ');
+    if (previous) previous.addEventListener('click', () => {
+      if (currentQuestion > 0) { currentQuestion--; renderQuestion(); }
+    });
+    if (next) next.addEventListener('click', () => {
+      if (currentQuestion === 9) finishQuiz();
+      else { currentQuestion++; renderQuestion(); }
+    });
+  }
+
+  function startQuiz() {
+    if (!DATA || !Array.isArray(DATA.quiz) || DATA.quiz.length < 10 || attempts >= 2) return;
+    attempts++;
+    saveAttempts();
+    updateAttemptInfo();
+    selectedQuestions = shuffle(DATA.quiz).slice(0, 10);
+    answers = {};
+    currentQuestion = 0;
+    secondsLeft = 3600;
+    const result = $('#quizResult');
+    const timer = $('#timer');
+    if (result) result.innerHTML = '';
+    if (timer) { timer.textContent = '60:00'; timer.classList.remove('warning'); }
+    renderQuestion();
+
+    if (quizTimer) clearInterval(quizTimer);
+    quizTimer = setInterval(() => {
+      secondsLeft--;
+      const minutes = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
+      const seconds = String(secondsLeft % 60).padStart(2, '0');
+      if (timer) {
+        timer.textContent = `${minutes}:${seconds}`;
+        timer.classList.toggle('warning', secondsLeft < 300);
+      }
+      if (secondsLeft <= 0) finishQuiz();
+    }, 1000);
+  }
+
+  function finishQuiz() {
+    if (!selectedQuestions.length) return;
+    if (quizTimer) clearInterval(quizTimer);
+    quizTimer = null;
+    const correct = selectedQuestions.reduce((total, question, index) =>
+      total + (answers[index] === question.ans ? 1 : 0), 0);
+    const grade = correct * 0.5;
+    const passed = correct >= 5;
+    const progress = $('#progress');
+    const timer = $('#timer');
+    const area = $('#quizArea');
+    const count = $('#quizCount');
+    if (progress) progress.style.width = '100%';
+    if (timer) timer.textContent = 'Finalizada';
+    if (count) count.textContent = 'Evaluación completada';
+    if (area) {
+      area.innerHTML = `<div class="result-card"><h3>${passed ? '¡Buen trabajo!' : 'Evaluación finalizada'}</h3>
+        <p>Respuestas correctas: <b>${correct} de 10</b> · Nota: <b>${grade.toFixed(1)} / 5.0</b></p>
+        <p>${passed ? 'Alcanzaste el mínimo de cinco respuestas correctas indicado en el diseño instruccional.' :
+          'No alcanzaste el mínimo de cinco respuestas correctas. Puedes revisar los contenidos y utilizar el segundo intento si aún está disponible.'}</p>
+        <button class="btn ghost" id="reviewAnswers">Revisar respuestas y explicaciones</button></div>`;
+    }
+    const result = $('#quizResult');
+    const reviewButton = $('#reviewAnswers');
+    if (reviewButton && result) {
+      reviewButton.addEventListener('click', () => {
+        const feedback = selectedQuestions.map((question, index) =>
+          `<article class="reading"><b>${index + 1}. ${escapeHTML(question.q)}</b>
+            <p>Tu respuesta: ${answers[index] || 'Sin responder'} · Correcta: ${escapeHTML(question.ans)}</p>
+            <p>${escapeHTML(question.exp)}</p></article>`
+        ).join('');
+        result.innerHTML = `<div class="result-card"><h3>Retroalimentación</h3>${feedback}</div>`;
+      });
+    }
+    updateAttemptInfo();
+  }
+
+  async function loadCourseData() {
+    try {
+      const response = await fetch(new URL('data.json', document.baseURI), { cache: 'no-cache' });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const data = await response.json();
+      const required = ['quiz', 'readings1', 'readings2', 'rubric1', 'rubric2', 'rubric3', 'rubric4', 'rubric5', 'grade16', 'gradequiz'];
+      const missing = required.filter(key => !Array.isArray(data[key]));
+      if (missing.length) throw new Error(`Faltan datos: ${missing.join(', ')}`);
+      DATA = data;
+      renderContent();
+      updateAttemptInfo();
+    } catch (error) {
+      console.error('Error al cargar los contenidos del curso:', error);
+      ['#reading1', '#reading2'].forEach(selector => setHTML(selector,
+        '<p>No fue posible cargar este contenido. Recarga la página o verifica que data.json esté en la raíz del curso.</p>'));
+      ['#rubric1', '#rubric2', '#rubric3', '#rubric4', '#rubric5', '#grade16', '#grade16a', '#grade16b', '#grade16c', '#gradeQuiz']
+        .forEach(selector => setHTML(selector, '<p>No fue posible cargar la información. Verifica el archivo data.json.</p>'));
+      const start = $('#startQuiz');
+      if (start) start.disabled = true;
+    }
+  }
+
+  function init() {
+    setupNavigation();
+    setupRubrics();
+    setupCalculator();
+    attempts = getAttempts();
+    const startButton = $('#startQuiz');
+    if (startButton) startButton.addEventListener('click', startQuiz);
+    updateAttemptInfo();
+    loadCourseData();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init, { once: true });
+  } else {
+    init();
+  }
+})();
