@@ -1,30 +1,35 @@
 # Curso virtual: Igualdad de género
 
-Sitio estático listo para publicar en **GitHub Pages**.
+Versión final del sitio estático, preparada para publicarse en **GitHub Pages** y construida a partir de la versión final del diseño instruccional cargada el 29 de noviembre de 2026.
 
 ## Contenido
-- `index.html`: interfaz del curso y navegación.
-- `styles.css`: diseño responsive.
-- `app.js`: rúbricas, tablas, calculadora y evaluación interactiva.
-- `data.json`: banco de 20 preguntas, lecturas y tablas.
-- `assets/`: logos del curso y de Uniautónoma del Cauca.
-- `PROMPT_PARA_REUTILIZAR.txt`: prompt maestro para futuras iteraciones.
+- `index.html`: portada, navegación, dos unidades, recursos, actividades, evaluación, calificaciones y licencia.
+- `styles.css`: diseño responsive con paleta azul institucional, turquesa y acentos complementarios.
+- `app.js`: navegación móvil, rúbricas desplegables, calculadora de nota, evaluación aleatoria y temporizador.
+- `data.json`: 20 preguntas del banco, las cuatro rúbricas, las dos tablas de conversión sobre 16 puntos, la escala de evaluación de 10 preguntas y lecturas.
+- `assets/`: emblema del curso, logo de Uniautónoma del Cauca y distintivo de licencia CC BY-NC-ND 4.0.
+- `PROMPT_PARA_REUTILIZAR.txt`: prompt maestro para futuras actualizaciones.
+- `LICENCIA.txt`: resumen y enlace a los términos legales.
 
 ## Publicar en GitHub Pages
-1. Descomprime el ZIP.
-2. Entra al repositorio de GitHub donde publicarás el curso.
-3. Sube **el contenido de esta carpeta** a la raíz del repositorio (debe quedar `index.html` en la raíz).
+1. Descomprime este archivo ZIP.
+2. Entra al repositorio de GitHub.
+3. Sube el contenido de esta carpeta a la raíz del repositorio (debe quedar `index.html` directamente en la raíz).
 4. Ve a **Settings → Pages**.
 5. En **Build and deployment**, selecciona **Deploy from a branch**.
 6. Selecciona la rama `main` y la carpeta `/ (root)`, luego guarda.
 7. Espera la publicación y abre la URL que GitHub Pages muestra en esa sección.
 
-## Prueba local
-Abre `index.html` con un navegador. Para una prueba local más fiel a GitHub Pages, sirve la carpeta con un servidor estático (por ejemplo, la extensión Live Server de VS Code), ya que el sitio carga `data.json` mediante `fetch`.
+## Funciones interactivas
+- Navegación por secciones y menú adaptable a móviles.
+- Juego Genially integrado en la Unidad 1 y enlace alternativo para abrirlo aparte.
+- Cuatro rúbricas desplegables, con criterios y descriptores de la versión final del documento.
+- Tablas de calificación de las rúbricas sobre 16 puntos y escala del cuestionario de 10 preguntas.
+- Calculadora de nota final: foros 20 %, actividades pedagógicas 45 % y evaluación 35 %.
+- Evaluación de práctica: selecciona 10 preguntas aleatorias de un banco de 20, tiene 60 minutos y permite dos intentos en el navegador.
 
-## Notas importantes
+## Consideraciones técnicas
 - El sitio no requiere base de datos ni backend.
-- La evaluación interactiva selecciona 10 preguntas aleatorias del banco de 20 y guarda el número de intentos en el almacenamiento local del navegador. Es una herramienta de práctica front-end; no envía calificaciones al docente ni sincroniza intentos entre dispositivos.
-- La nota final calculada es orientativa y utiliza exactamente las ponderaciones del diseño instruccional: foros 20%, actividades pedagógicas 45% y evaluación del módulo 35%.
-- Los enlaces a Genially, Padlet, YouTube, Canva y lecturas abren servicios externos; requieren conexión a internet.
-- El documento de diseño instruccional establece dos intentos para la evaluación de Moodle. La simulación web limita a dos intentos por navegador/dispositivo mediante almacenamiento local, pero no equivale a un control institucional seguro.
+- El cuestionario es una simulación front-end: guarda los intentos en el almacenamiento local del navegador, pero no envía notas al docente ni sincroniza resultados entre dispositivos. No sustituye la configuración segura del cuestionario en Moodle.
+- Genially, Padlet, YouTube, Canva y las lecturas externas requieren conexión a internet.
+- El iframe de Genially puede depender de las políticas de inserción del proveedor o de la red; se conserva el botón de apertura externa como alternativa.

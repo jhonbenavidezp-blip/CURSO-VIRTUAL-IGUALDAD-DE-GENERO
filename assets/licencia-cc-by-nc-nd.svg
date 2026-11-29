@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 170" role="img" aria-labelledby="title desc">
+<title id="title">Creative Commons CC BY-NC-ND 4.0 Internacional</title>
+<desc id="desc">Atribución, NoComercial y SinDerivadas, en azul institucional y verde turquesa.</desc>
+<rect x="2" y="2" width="916" height="166" rx="22" fill="#092d68"/>
+<path d="M0 140 Q210 118 420 144 T920 132 V170 H0Z" fill="#00a99d" opacity=".95"/>
+<g fill="none" stroke="#fff" stroke-width="5">
+ <circle cx="76" cy="62" r="34"/><circle cx="164" cy="62" r="34"/><circle cx="252" cy="62" r="34"/><circle cx="340" cy="62" r="34"/>
+</g>
+<g fill="#fff" font-family="Arial, sans-serif" font-weight="700" text-anchor="middle">
+ <text x="76" y="74" font-size="31">CC</text>
+ <text x="164" y="73" font-size="37">i</text>
+ <text x="252" y="74" font-size="34">$</text>
+ <text x="340" y="75" font-size="34">=</text>
+</g>
+<path d="M235 38 L270 86" stroke="#00a99d" stroke-width="6" stroke-linecap="round"/>
+<text x="405" y="57" fill="#fff" font-family="Arial, sans-serif" font-size="31" font-weight="700">CC BY-NC-ND 4.0</text>
+<text x="405" y="94" fill="#dceaf8" font-family="Arial, sans-serif" font-size="19">ATRIBUCIÓN · NO COMERCIAL · SIN DERIVADAS</text>
+<text x="405" y="124" fill="#fff" font-family="Arial, sans-serif" font-size="17">Licencia Creative Commons Internacional</text>
+</svg>
