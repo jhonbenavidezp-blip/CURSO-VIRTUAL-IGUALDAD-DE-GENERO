@@ -9,10 +9,10 @@ function renderContent(){
  $('#rubric1').innerHTML=rubricTable(DATA.rubric1,['Criterio','Nota']);
  $('#rubric4').innerHTML=rubricTable(DATA.rubric4,['Criterio','Nota']);
  $('#rubric2').innerHTML=rubricTable(DATA.rubric2,['Criterio','4 · Excelente','3 · Bueno','2 · En proceso','1 · Por mejorar']);
- $('#rubric3').innerHTML=rubricTable(DATA.rubric3,['Criterio','4 · Excelente','3 · Bueno','2 · En proceso','1 · Por mejorar']);
+ $('#rubric3').innerHTML=rubricTable(DATA.rubric3,['Criterio','4 · Excelente','3 · Bueno','2 · En proceso','1 · Por mejorar']);\n $('#rubric5').innerHTML=rubricTable(DATA.rubric5,['Criterio','4 · Excelente','3 · Bueno','2 · En proceso','1 · Por mejorar']);
  $('#grade16').innerHTML=rubricTable(DATA.grade16,['Puntaje obtenido (sobre 16)','Nota']);
  $('#grade16a').innerHTML='<h4>Tabla de calificación de 1.0 a 5.0</h4>'+rubricTable(DATA.grade16,['Puntaje obtenido (sobre 16)','Nota']);
- $('#grade16b').innerHTML='<h4>Tabla de calificación de 1.0 a 5.0</h4>'+rubricTable(DATA.grade16,['Puntaje obtenido (sobre 16)','Nota']);
+ $('#grade16b').innerHTML='<h4>Tabla de calificación de 1.0 a 5.0</h4>'+rubricTable(DATA.grade16,['Puntaje obtenido (sobre 16)','Nota']);\n $('#grade16c').innerHTML='<h4>Tabla de calificación de 1.0 a 5.0</h4>'+rubricTable(DATA.grade16,['Puntaje obtenido (sobre 16)','Nota']);
  $('#gradeQuiz').innerHTML=rubricTable(DATA.gradequiz,['Respuestas correctas','Nota']);
  const vids=[['¿Qué es una campaña publicitaria?','https://youtu.be/1eJjSzqVAVk?si=oCudsScifKsgwo72'],['La campaña publicitaria en medios digitales','https://youtu.be/oh9nIxWcgfg?si=DmENnka0jSvB7Fqp'],['Tipos de campaña publicitaria','https://youtu.be/lWUFSgl8DUU?si=Uv1SjhUbrdlADWBq'],['Estructura de la campaña publicitaria','https://youtu.be/wAFbFTIW-8c?si=wWDE1Q38yPemavp1'],['Objetivos y evaluación de campañas publicitarias','https://youtu.be/UjZVysrrPI4?si=q3-cm8lzL06mU9U_']];
  $('#campaignVideos').innerHTML=vids.map((v,i)=>`<a class="resource" href="${v[1]}" target="_blank" rel="noopener"><span>VIDEO ${i+1}</span><b>${v[0]}</b><small>Ver en YouTube ↗</small></a>`).join('');

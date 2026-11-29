@@ -24,7 +24,7 @@ Versión final del sitio estático, preparada para publicarse en **GitHub Pages*
 - Navegación por secciones y menú adaptable a móviles.
 - Juego Genially integrado en la Unidad 1 y enlace alternativo para abrirlo aparte.
 - Cuatro rúbricas desplegables, con criterios y descriptores de la versión final del documento.
-- Tablas de calificación de las rúbricas sobre 16 puntos y escala del cuestionario de 10 preguntas.
+- Tablas de calificación de las rúbricas sobre 16 puntos, la tabla de conversión de 1.0 a 5.0 y escala del cuestionario de 10 preguntas.
 - Calculadora de nota final: foros 20 %, actividades pedagógicas 45 % y evaluación 35 %.
 - Evaluación de práctica: selecciona 10 preguntas aleatorias de un banco de 20, tiene 60 minutos y permite dos intentos en el navegador.
 
@@ -33,3 +33,4 @@ Versión final del sitio estático, preparada para publicarse en **GitHub Pages*
 - El cuestionario es una simulación front-end: guarda los intentos en el almacenamiento local del navegador, pero no envía notas al docente ni sincroniza resultados entre dispositivos. No sustituye la configuración segura del cuestionario en Moodle.
 - Genially, Padlet, YouTube, Canva y las lecturas externas requieren conexión a internet.
 - El iframe de Genially puede depender de las políticas de inserción del proveedor o de la red; se conserva el botón de apertura externa como alternativa.
+\n\n## Ajustes de la última versión del diseño instruccional\n- Unidad 1: se añadió la actividad «¿Igualdad o desigualdad?» con cinco situaciones, publicación en Padlet, coevaluación y su rúbrica específica.\n- Unidad 2: se organizó la construcción del acuerdo como Actividad 1 y la campaña digital como Actividad 2.\n- Se actualizó la indicación de que el docente evalúa todas las campañas y cada grupo evalúa la campaña de otro equipo.\n- Se mantuvieron el diseño visual, los logotipos, Genially, los recursos, el cuestionario, las ponderaciones, la calculadora, la navegación y la licencia del paquete anterior.\n

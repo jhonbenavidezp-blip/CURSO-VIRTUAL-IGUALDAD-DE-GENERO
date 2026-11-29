@@ -430,5 +430,35 @@
       "10",
       "5.0"
     ]
+  ],
+  "rubric5": [
+    [
+      "Identificación de situaciones de igualdad y desigualdad",
+      "Clasifica correctamente las situaciones seleccionadas y reconoce claramente las diferencias entre igualdad y desigualdad de género.",
+      "Clasifica adecuadamente la mayoría de las situaciones seleccionadas.",
+      "Presenta algunas dificultades para diferenciar situaciones de igualdad y desigualdad.",
+      "No identifica correctamente las situaciones de igualdad y desigualdad de género."
+    ],
+    [
+      "Análisis y comprensión de las situaciones",
+      "Explica claramente sus respuestas, reconoce las consecuencias de las situaciones y demuestra comprensión de los estereotipos de género.",
+      "Explica sus respuestas de manera adecuada, aunque podría profundizar en algunas consecuencias.",
+      "Presenta explicaciones generales y reconoce parcialmente las consecuencias de las situaciones.",
+      "No explica sus respuestas ni demuestra comprensión de las situaciones analizadas."
+    ],
+    [
+      "Propuestas para promover la igualdad",
+      "Propone acciones concretas, pertinentes y aplicables para promover el respeto y la igualdad de oportunidades en el entorno escolar.",
+      "Propone acciones pertinentes, aunque algunas requieren mayor claridad o desarrollo.",
+      "Presenta propuestas generales o poco relacionadas con las situaciones analizadas.",
+      "No propone acciones para promover el respeto y la igualdad de género."
+    ],
+    [
+      "Participación y reflexión en Padlet",
+      "Publica su análisis completo, reflexiona sobre la importancia de la igualdad y comenta respetuosamente la publicación de un compañero.",
+      "Publica sus respuestas y realiza un comentario pertinente, aunque su reflexión podría profundizarse.",
+      "Publica una respuesta incompleta o realiza una participación limitada en Padlet.",
+      "No cumple con la publicación ni evidencia una participación adecuada en la actividad."
+    ]
   ]
 }
