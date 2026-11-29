@@ -1,0 +1,31 @@
+Actúa como diseñador instruccional, diseñador UX/UI y desarrollador frontend experto en GitHub Pages. Construye un curso virtual web responsive, interactivo, accesible y didáctico titulado “Igualdad de género: Fundamentos para la convivencia escolar y la transformación de prácticas discriminatorias”, dirigido a estudiantes de grado once de la Institución Educativa Antonio Nariño, San Pablo, Nariño.
+
+FUENTE OBLIGATORIA:
+Usa como fuente principal el documento de diseño instruccional adjunto. Respeta su estructura, conceptos, actividades, enlaces, instrucciones, rúbricas y tablas de calificación. No inventes actividades ni alteres los porcentajes. Incluye dentro de la interfaz los dos logos adjuntos: el emblema del curso y el logo institucional de Uniautónoma del Cauca.
+
+REQUISITOS DEL CURSO:
+1. Presenta una página de inicio atractiva con el título, propósito, destinatarios, modalidad y duración: 24 horas virtuales y 72 horas autónomas.
+2. Explica el resultado de aprendizaje: diseñar colaborativamente un acuerdo de convivencia y una campaña digital que promuevan la igualdad de género en la IE Antonio Nariño.
+3. Organiza la navegación por dos unidades:
+   - Unidad 1: Fundamentos de la igualdad de género. Subtemas: sexo y género, igualdad y equidad, estereotipos, discriminación y violencia de género.
+   - Unidad 2: Construcción de acuerdos de convivencia y campañas digitales. Subtemas: análisis de casos, lenguaje, normas de convivencia y planificación/producción de mensajes digitales.
+4. En cada unidad integra presentación, videos, material bibliográfico, foro, orientaciones, actividad pedagógica y rúbricas.
+5. Inserta enlaces externos funcionales a YouTube, Padlet, Genially, Canva y lecturas que aparecen en el documento. Los enlaces deben abrir en pestaña nueva.
+6. Antes de la actividad principal de la Unidad 1, incluye el juego Genially “Misión: Igualdad de género” como actividad diagnóstica de saberes previos, sin calificación.
+7. Desarrolla visualmente los pasos para construir el acuerdo de convivencia y los elementos que debe contener: título, propósito, mínimo cinco compromisos, responsabilidades y seguimiento.
+8. Explica la actividad de campaña digital de la Unidad 2 y sus elementos: título, mensaje principal, compromisos del acuerdo, acciones para ponerlos en práctica e imágenes/recursos visuales. Aclara que la campaña debe difundir el acuerdo previo, no crear uno nuevo.
+9. Incorpora todas las rúbricas completas del documento, sin resumir ni omitir descriptores:
+   - Foro de la Unidad 1 (criterios y puntajes sobre 5).
+   - Acuerdo de convivencia (cuatro criterios, niveles 4 Excelente, 3 Bueno, 2 En proceso y 1 Por mejorar).
+   - Foro de la Unidad 2 (criterios y puntajes sobre 5).
+   - Campaña digital (cuatro criterios y los cuatro niveles de desempeño).
+10. Incluye todas las tablas de conversión de puntaje a nota:
+   - Escala de rúbricas sobre 16 puntos: 4–5=1.0; 6–7=2.0; 8–9=3.0; 10–11=3.5; 12–13=4.0; 14–15=4.5; 16=5.0.
+   - Escala del cuestionario de 10 preguntas: 1=0.5 hasta 10=5.0.
+11. Crea una evaluación interactiva de práctica usando el banco de 20 preguntas de selección múltiple del documento: seleccionar 10 al azar, 60 minutos, dos intentos, 0.5 por respuesta correcta, retroalimentación al finalizar y mínimo cinco aciertos como umbral de aprobación. No alteres el sentido de las preguntas ni de las respuestas correctas.
+12. Implementa calculadora de nota final con los pesos oficiales: foros 20%, actividades pedagógicas 45% y evaluación del módulo 35%. El promedio de los dos foros y el promedio de las dos actividades se calculan antes de aplicar sus porcentajes.
+13. Diseña una interfaz contemporánea, clara, amigable, mobile-first, con paleta azul institucional, turquesa y fondos claros. Usa tarjetas, indicadores de avance, botones evidentes, navegación fija, tablas legibles y componentes desplegables.
+14. Asegura que sea un sitio estático sin backend, compatible con GitHub Pages. Usa rutas relativas, HTML/CSS/JavaScript vanilla, sin dependencias de servidor. Incluye README con instrucciones para publicar en GitHub Pages.
+15. Verifica que todos los enlaces, imágenes, controles, calculadoras, tablas y evaluación funcionen. No reemplaces contenidos del documento con información genérica. Si algún dato no está en el documento, no lo inventes.
+
+Entrega todos los archivos en una carpeta lista para subir al repositorio de GitHub Pages y comprímela en ZIP.
